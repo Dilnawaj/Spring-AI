@@ -20,11 +20,12 @@ public class AIController {
     public String categoryGenerator(@RequestBody BlogAI blogAI) {
         return this.aiService.getImageData(blogAI.getTitle(), blogAI.getContent());
     }
+
     @PostMapping("/image/category")
     public ResponseEntity<Map<String, String>> imageGenerator(@RequestBody BlogAI blogAI) {
         return ResponseEntity.ok(
                 this.aiService.getImageAndCategory(
-                        (!"".equals(blogAI.getTitle()) && blogAI.getTitle()!=null) ?blogAI.getTitle():"Education",
+                        blogAI.getTitle(),
                         blogAI.getContent()
                 )
         );

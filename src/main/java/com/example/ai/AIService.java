@@ -57,7 +57,7 @@ public class AIService {
 
         String question = "I am providing you a Blog's title and its content. " +
                 "Your job is to find the correct category among the following categories: " + categoryString + ". " +
-                "Return ONLY the category name, a single word, nothing else.   " +
+                "Return ONLY the category name, a single word, nothing else." +
                 "Blog Title: " + postTitle + ". " +
                 "Blog Content: " + postContent;
 
@@ -81,10 +81,12 @@ public class AIService {
 
     public Map<String, String> getImageAndCategory(String title, String content) {
         Map<String, String> json = new HashMap<>();
-        json.put("category",getCategoryName(title,content));
-        json.put("image",getImageData(title,content));
+        String categoryName = getCategoryName(title, content);
+        json.put("category", (!"".equals(categoryName) && categoryName != null) ? categoryName : "Education");
+        json.put("image", getImageData(title, content));
         return json;
     }
+
     // ── New: main method called by AIController ──────────────────────
     // Full pipeline: AI keyword → Pexels → download → S3 upload → return URL
     public String getImageData(String title, String content) {
@@ -189,7 +191,6 @@ public class AIService {
             return null;
         }
     }
-
 
 
 }
